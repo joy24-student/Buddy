@@ -130,6 +130,35 @@ final class MuseConnect {
         return o.toString("UTF-8");
     }
 
+    /**
+     * Pairing: Joy reads a one-time 6-digit code on his server's pair page (admin login only)
+     * and types it here; the server answers with the token once, which is saved on this phone
+     * and never shown. Plain-words result; worker thread only.
+     */
+    static String redeemPairing(Context c, String code) {
+        String clean = code == null ? "" : code.trim();
+        if (!clean.matches("\\d{6}")) return c.getString(R.string.muse_pair_bad_code);
+        try {
+            JSONObject body = new JSONObject();
+            body.put("code", clean);
+            Object[] r = request(c, "POST", "/api/pair/redeem", body, false);
+            int status = (int) r[0];
+            if (status == 200) {
+                String token = new JSONObject((String) r[1]).optString("token", "");
+                if (token.isEmpty()) return c.getString(R.string.muse_pair_failed, "200");
+                save(c, url(c), token);
+                return c.getString(R.string.muse_pair_ok);
+            }
+            if (status == 401) return c.getString(R.string.muse_pair_wrong);
+            if (status == 410) return c.getString(R.string.muse_pair_expired);
+            if (status == 429) return c.getString(R.string.muse_pair_too_many);
+            if (status == 0) return c.getString(R.string.muse_test_no_server, "0");
+            return c.getString(R.string.muse_pair_failed, String.valueOf(status));
+        } catch (Exception e) {
+            return c.getString(R.string.muse_pair_failed, "0");
+        }
+    }
+
     /** Plain-words result of the settings page's Test button. Runs on a worker thread. */
     static String test(Context c) {
         Object[] health = request(c, "GET", "/api/health", null, false);

@@ -64,6 +64,27 @@ public class MuseConnectActivity extends Screen {
         urlField = field(MuseConnect.url(this), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         body.addView(urlField, full());
 
+        body.addView(label(getString(R.string.muse_pair_label)));
+        EditText pairField = field("", InputType.TYPE_CLASS_NUMBER);
+        pairField.setHint(getString(R.string.muse_pair_hint));
+        body.addView(pairField, full());
+        body.addView(text(this, getString(R.string.muse_pair_note), 13, MUTED), topGap(6));
+        Button pair = button(this, getString(R.string.muse_pair_button), true);
+        pair.setOnClickListener(v -> {
+            MuseConnect.save(this, urlField.getText().toString(), MuseConnect.token(this));
+            status.setText(getString(R.string.muse_pair_connecting));
+            String code = pairField.getText().toString();
+            new Thread(() -> {
+                String result = MuseConnect.redeemPairing(this, code);
+                runOnUiThread(() -> {
+                    tokenField.setText(MuseConnect.token(this));
+                    MuseConnectService.sync(this);
+                    status.setText(result);
+                });
+            }, "muse-pair").start();
+        });
+        body.addView(pair, topGap(10));
+
         body.addView(label(getString(R.string.muse_token_label)));
         tokenField = field(MuseConnect.token(this),
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);

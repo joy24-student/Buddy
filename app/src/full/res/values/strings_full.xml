@@ -479,7 +479,18 @@
     <string name="muse_switch" translatable="false">Muse Connect</string>
     <string name="muse_switch_info" translatable="false">On: Buddy quietly checks your server. Off: nothing is checked or blocked.</string>
     <string name="muse_url_label" translatable="false">Server address</string>
-    <string name="muse_token_label" translatable="false">Token</string>
+    <string name="muse_pair_label" translatable="false">Pairing code (easy way)</string>
+    <string name="muse_pair_hint" translatable="false">6-digit code</string>
+    <string name="muse_pair_note" translatable="false">Open the pair page on your server, read the 6-digit code, type it here and tap Connect. The code works once and lasts 10 minutes. You never need to see or share the token.</string>
+    <string name="muse_pair_button" translatable="false">Connect with code</string>
+    <string name="muse_pair_connecting" translatable="false">Connecting…</string>
+    <string name="muse_pair_ok" translatable="false">Connected. Token saved on this phone.</string>
+    <string name="muse_pair_bad_code" translatable="false">Type the 6-digit code first.</string>
+    <string name="muse_pair_wrong" translatable="false">That code is wrong. Check the pair page and try again.</string>
+    <string name="muse_pair_expired" translatable="false">That code has expired. Open the pair page for a new code.</string>
+    <string name="muse_pair_too_many" translatable="false">Too many tries. Open the pair page for a new code.</string>
+    <string name="muse_pair_failed" translatable="false">Pairing failed (code %1$s). Try again.</string>
+    <string name="muse_token_label" translatable="false">Token (only if you already have it)</string>
     <string name="muse_token_hint" translatable="false">Paste your token here</string>
     <string name="muse_token_note" translatable="false">The token stays on this phone only. Never share it in chat.</string>
     <string name="muse_save" translatable="false">Save</string>
