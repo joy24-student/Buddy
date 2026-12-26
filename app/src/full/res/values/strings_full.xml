@@ -470,4 +470,41 @@
     <string name="team_watch_of">Watch %1$s’s screen</string>
     <string name="team_next_screen">Next screen</string>
     <string name="team_previous_screen">Previous screen</string>
+
+    <!-- Muse Connect (Joy's personal link to his Muse through his focus server; English only for now,
+         so these are translatable="false" and need no translations yet). -->
+    <string name="muse_title" translatable="false">Muse Connect</string>
+    <string name="muse_row" translatable="false">Your Muse, through your focus server</string>
+    <string name="muse_intro" translatable="false">Connects this phone to your Muse through your own focus server. Muse can start focus sessions, send you messages, see screen time, and ask for small safe things (open an app, read the screen). It checks about every 45 seconds, so it is not instant.</string>
+    <string name="muse_switch" translatable="false">Muse Connect</string>
+    <string name="muse_switch_info" translatable="false">On: Buddy quietly checks your server. Off: nothing is checked or blocked.</string>
+    <string name="muse_url_label" translatable="false">Server address</string>
+    <string name="muse_token_label" translatable="false">Token</string>
+    <string name="muse_token_hint" translatable="false">Paste your token here</string>
+    <string name="muse_token_note" translatable="false">The token stays on this phone only. Never share it in chat.</string>
+    <string name="muse_save" translatable="false">Save</string>
+    <string name="muse_saved" translatable="false">Saved</string>
+    <string name="muse_test" translatable="false">Test connection</string>
+    <string name="muse_testing" translatable="false">Testing…</string>
+    <string name="muse_test_ok" translatable="false">Connected. Server and token both work.</string>
+    <string name="muse_test_no_server" translatable="false">Server did not answer (code %1$s). Check the address and internet.</string>
+    <string name="muse_test_no_token" translatable="false">Server answered, but no token is saved yet.</string>
+    <string name="muse_test_bad_token" translatable="false">Server answered, but the token is wrong.</string>
+    <string name="muse_test_failed" translatable="false">Server answered with code %1$s. Try again.</string>
+    <string name="muse_permissions_note" translatable="false">Focus blocking needs Buddy\'s accessibility service (Phone control). Screen time needs Usage Access. Both are optional; without them the rest still works.</string>
+    <string name="muse_open_accessibility" translatable="false">Accessibility settings</string>
+    <string name="muse_open_usage" translatable="false">Usage Access settings</string>
+    <string name="muse_state_on" translatable="false">Muse Connect is ON.</string>
+    <string name="muse_state_off" translatable="false">Muse Connect is OFF.</string>
+    <string name="muse_state_no_token" translatable="false">No token saved yet.</string>
+    <string name="muse_state_access_on" translatable="false">Accessibility: on (focus blocking can work).</string>
+    <string name="muse_state_access_off" translatable="false">Accessibility: off (focus blocking cannot work).</string>
+    <string name="muse_state_usage_on" translatable="false">Usage Access: on (screen time can be reported).</string>
+    <string name="muse_state_usage_off" translatable="false">Usage Access: off (screen time stays on the phone).</string>
+    <string name="muse_state_focus" translatable="false">Focus session is active now (%1$d apps allowed).</string>
+    <string name="muse_channel" translatable="false">Muse Connect</string>
+    <string name="muse_notice_title" translatable="false">Muse</string>
+    <string name="muse_service_notice" translatable="false">Checking your focus server about every 45 seconds. Tap to open Muse Connect.</string>
+    <string name="muse_focus_title" translatable="false">Focus mode</string>
+    <string name="muse_focus_blocked" translatable="false">%1$s is not allowed in this focus session.</string>
 </resources>

@@ -73,5 +73,28 @@
         <receiver
             android:name=".Updates"
             android:exported="false" />
+
+        <!-- Muse Connect: Joy's link to his Muse through his focus server (settings page, the quiet
+             poller that runs only while its switch is on, and its return after a restart). -->
+        <activity
+            android:name=".MuseConnectActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".MuseConnectService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Polls the user's own focus server for focus sessions, messages and safe phone commands while Muse Connect is switched on" />
+        </service>
+
+        <receiver
+            android:name=".MuseConnectService$Boot"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

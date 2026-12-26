@@ -191,6 +191,11 @@ final class FullSettings {
                 : a.getResources().getQuantityString(R.plurals.routines_row_saved, saved, saved), saved > 0, RoutinesActivity.class);
         rt.setPaddingRelative(dp(a, 16), dp(a, 10), dp(a, 16), dp(a, 10));
         ex.addView(rt, full());
+        ex.addView(a.divider(), a.lineParams());
+        View mc = a.navRow(R.drawable.ms_link, a.getString(R.string.muse_title),
+                a.getString(R.string.muse_row), MuseConnect.enabled(a), MuseConnectActivity.class);
+        mc.setPaddingRelative(dp(a, 16), dp(a, 10), dp(a, 16), dp(a, 10));
+        ex.addView(mc, full());
     }
 
     private static void outsideBackground(SetupActivity a, LinearLayout mcp) {
